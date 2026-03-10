@@ -19,7 +19,7 @@
       v-model="localSelected"
       @update:search-input="$emit('update-search-input', localSearchInputSync)"
       @change="$emit('change-search', localSelected)"
-      :menu-props="{ maxHeight: '80vh' }"
+      :menu-props="{ maxHeight: '40vh' }"
     >
     </v-autocomplete>
   </div>

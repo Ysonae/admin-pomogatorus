@@ -27,6 +27,19 @@
       :is-loading="$store.state.loadingRequestGeneral"
       :is-disabled="!$store.state.PrimeryRabot.entry.id"
     ></TextAreaStyled>
+    <SearchStyled
+      :is-id="$store.state.PrimeryRabot.entry.id_company || 0"
+      :is-items="$store.state.Companies.listCompanies"
+      :is-item-text="'name'"
+      :is-item-value="'id'"
+      :is-placeholder="'Компания'"
+      :is-loading="$store.state.loadingRequestGeneral"
+      :is-disabled="!$store.state.PrimeryRabot.entry.id"
+      :is-clearable="true"
+      :is-return-object="false"
+      @change-search="updateEntryLocal('id_company', $event)"
+    ></SearchStyled>
+
     <!-- Ваша дропзона -->
     <div
       v-if="!$store.state.PrimeryRabot.entry._image?.id"
@@ -248,10 +261,15 @@ import vue2Dropzone from "vue2-dropzone";
 import "vue2-dropzone/dist/vue2Dropzone.min.css";
 import Request from "@/services/request";
 import TextAreaStyled from "@/components/common/TextAreaStyled.vue";
+import SearchStyled from "@/components/common/SearchStyled.vue";
 
 export default {
   name: "PrimeryRabotEditor",
-  components: { TextAreaStyled, vueDropzone: vue2Dropzone },
+  components: {
+    SearchStyled,
+    TextAreaStyled,
+    vueDropzone: vue2Dropzone,
+  },
   data() {
     return {
       isAddingHotspot: false,
@@ -287,6 +305,7 @@ export default {
     // Загружаем семейства и номенклатуру, чтобы выбирать при поставновке меток
     this.$store.dispatch("PrimeryRabot/getListFamilies");
     this.$store.dispatch("PrimeryRabot/getListNomenclature");
+    this.$store.dispatch("Companies/getListCompanies");
   },
   methods: {
     // Дропзона

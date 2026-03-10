@@ -16,8 +16,10 @@ export default {
       created_at: null,
       updated_at: null,
       id_image: null,
+      id_company: null,
       _hotspots: [],
       _image: {},
+      _company: {},
     },
     listNomenclatures: [],
     listFamilies: [],
@@ -57,8 +59,10 @@ export default {
         created_at: null,
         updated_at: null,
         id_image: null,
+        id_company: null,
         _hotspots: [],
         _image: {},
+        _company: {},
       };
     },
     deleteModalCommit(state, value) {
