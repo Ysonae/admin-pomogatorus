@@ -28,13 +28,16 @@
       :is-disabled="!$store.state.PrimeryRabot.entry.id"
     ></TextAreaStyled>
     <SearchStyled
-      :is-id="$store.state.PrimeryRabot.entry.id_company || 0"
+      :is-id="$store.state.PrimeryRabot.entry.id_company"
       :is-items="$store.state.Companies.listCompanies"
       :is-item-text="'name'"
       :is-item-value="'id'"
       :is-placeholder="'Компания'"
       :is-loading="$store.state.loadingRequestGeneral"
-      :is-disabled="!$store.state.PrimeryRabot.entry.id"
+      :is-disabled="
+        !$store.state.PrimeryRabot.entry.id ||
+        $store.state.loadingRequestGeneral
+      "
       :is-clearable="true"
       :is-return-object="false"
       @change-search="updateEntryLocal('id_company', $event)"

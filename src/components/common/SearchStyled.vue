@@ -98,12 +98,33 @@ export default {
         this.localSelected = null;
         if (!val) return;
 
-        const entry = this.isItems.find((item) => item.id === val);
+        const entry = this.isItems.find(
+          (item) => parseInt(item.id) === parseInt(val)
+        );
         if (!entry) return;
 
         this.localSelected = entry;
         this.localSearchInputSync = entry.name;
       },
+      immediate: true,
+    },
+    isItems: {
+      handler(val) {
+        if (!val.length) return;
+        if (!this.isId) return;
+
+        this.localSearchInputSync = "";
+        this.localSelected = null;
+
+        const entry = this.isItems.find(
+          (item) => parseInt(item.id) === parseInt(this.isId)
+        );
+        if (!entry) return;
+
+        this.localSelected = entry;
+        this.localSearchInputSync = entry.name;
+      },
+      immediate: true,
     },
   },
 };
