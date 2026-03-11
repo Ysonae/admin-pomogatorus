@@ -139,8 +139,9 @@
     <v-dialog
       v-model="showCard"
       width="1200"
-      @keydown.esc="closeCreateModal"
-      @click:outside="closeCreateModal"
+      @keydown.stop.esc="closeCreateModal"
+      @click:outside.stop="closeCreateModal"
+      persistent
     >
       <v-card>
         <v-card-title>
@@ -148,7 +149,7 @@
             >Создать/редактировать спецификацию</span
           >
           <v-spacer />
-          <v-btn icon @click="closeCreateModal()">
+          <v-btn icon :disabled="$store.state.loadingRequestGeneral" @click="closeCreateModal()">
             <v-icon>mdi-close</v-icon>
           </v-btn>
         </v-card-title>
@@ -310,6 +311,8 @@ export default {
       this.setEntryData(row);
     },
     async closeCreateModal() {
+      if (this.$store.state.loadingRequestGeneral) return;
+
       this.showCard = false;
       this.editable = true;
       this.clearEntry();

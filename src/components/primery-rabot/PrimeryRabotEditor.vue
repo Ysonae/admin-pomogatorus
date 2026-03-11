@@ -384,13 +384,9 @@ export default {
       return !hotspot.id;
     },
 
-    updateEntryLocal(keyEntry, valueEntry) {
+    async updateEntryLocal(keyEntry, valueEntry) {
       this.$store.state.PrimeryRabot.entry[keyEntry] = valueEntry;
-
-      if (this.debounceTimeout) clearTimeout(this.debounceTimeout);
-      this.debounceTimeout = setTimeout(() => {
-        this.$store.dispatch("PrimeryRabot/updateEntry");
-      }, 1000);
+      await this.$store.dispatch("PrimeryRabot/updateEntry");
     },
 
     async clearAllHotspots(isDeleteModal = false) {
