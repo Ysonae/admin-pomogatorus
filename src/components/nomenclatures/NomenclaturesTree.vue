@@ -25,9 +25,14 @@
     <!-- Дерево плюс рабочая область   -->
     <div class="nomenclatures-tree">
       <!-- Дерево -->
-      <v-card id="tree" class="pb-10">
-        <v-card-title> Дерево </v-card-title>
-        <v-treeview
+      <v-card id="tree" :class="['pb-10', { 'tree-hidden': !isTreeVisible }]">
+        <v-card-title class="d-flex justify-space-between align-center">
+          <span v-if="isTreeVisible">Дерево</span>
+          <v-btn icon small @click="isTreeVisible = !isTreeVisible">
+            <v-icon>{{ isTreeVisible ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
+          </v-btn>
+        </v-card-title>
+        <v-treeview v-show="isTreeVisible"
           v-if="tree.length"
           v-model="localTree"
           :open.sync="localOpenLeafTree"
@@ -299,6 +304,7 @@
                 <th v-for="item in headers" :key="item.id" class="text-center">
                   <DropDownMenuStyled
                     :is-class="'reverseIconContent'"
+                    :is-offset-y="false"
                     :is-top="true"
                     :open-on-hover="true"
                   >
@@ -1254,6 +1260,7 @@ export default {
     VueEditor,
   },
   data: () => ({
+    isTreeVisible: true,
     icons: {
       openFolder: "mdi-folder-open",
       closedFolder: "mdi-folder",
@@ -1643,6 +1650,10 @@ export default {
   grid-column-gap: 10px;
   padding: 15px;
   #tree {
+    &.tree-hidden {
+      min-width: unset;
+      width: fit-content;
+    }
   }
   .selectedLeaf {
     background: rgba(25, 118, 210, 0.1) !important;
