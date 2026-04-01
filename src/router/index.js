@@ -67,8 +67,8 @@ const routes = [
     name: "PrimeryRabot",
     component: PrimeryRabot,
     meta: {
-      title: "Примеры работ",
-      ru_name: "Примеры работ",
+      title: "Примеры котельных",
+      ru_name: "Примеры котельных",
       requiresAuth: true,
     },
   },

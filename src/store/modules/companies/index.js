@@ -21,7 +21,8 @@ export default {
       facebook: null,
       inn: null,
       ids_brands: [],
-      e_client_files: [],
+      _brands: [],
+      _logotype_company: null,
     },
   },
   mutations: {
@@ -37,7 +38,8 @@ export default {
       if (object == null) return false;
       state.company = object;
     },
-    setCompanyData(state, data) {  // новая мутация
+    setCompanyData(state, data) {
+      // новая мутация
       state.company = { ...state.company, ...data };
     },
     clearCompany(state) {
@@ -57,7 +59,7 @@ export default {
         facebook: null,
         inn: null,
         ids_brands: [],
-        e_client_files: [],
+        _logotype_company: null,
       };
     },
     deleteModalCommit(state, value) {
@@ -75,7 +77,7 @@ export default {
       commit("changeLoadingGeneral", true, { root: true });
 
       try {
-        const selects = ["*", "e_client_files", "_brands"];
+        const selects = ["*", "_logotype_company", "_brands"];
         const query = Request.modifyQuery([], selects);
         const result = await Request.get(
           this.state.BASE_URL + `/dictionary/companies${query}`

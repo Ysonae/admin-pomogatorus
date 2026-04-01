@@ -111,8 +111,8 @@
             <td style="width: 100px">
               <!-- теперь логотип -->
               <img
-                v-if="row.e_client_files && row.e_client_files[0]"
-                :src="row.e_client_files[0].path"
+                v-if="row._logotype_company"
+                :src="row._logotype_company.thumb_path"
                 alt=""
                 class="main_img"
                 style="object-fit: contain; width: 100%; height: 100%"
@@ -261,15 +261,31 @@
                     step="0.000001"
                   ></v-text-field>
                 </v-col>
-                <v-col cols="12">
+                <v-col
+                  cols="12"
+                  style="display: flex; align-items: center; gap: 12px"
+                >
+                  <v-img
+                    v-if="curCompany._logotype_company"
+                    :src="curCompany._logotype_company.thumb_path"
+                    max-width="60"
+                    max-height="60"
+                    contain
+                    style="flex-shrink: 0"
+                  ></v-img>
                   <v-file-input
                     v-model="file"
                     :disabled="!editable"
                     accept="image/*"
                     clearable
-                    label="Логотип компании"
+                    :label="
+                      curCompany._logotype_company
+                        ? 'Уже загружен логотип'
+                        : 'Логотип компании'
+                    "
+                    style="flex: 1"
+                    @change="fileIsNew = true"
                   ></v-file-input>
-                  <!-- @change="showLog(file)" -->
                 </v-col>
               </v-row>
             </v-container>
@@ -348,7 +364,8 @@ export default {
     phoneRules: [
       (v) => !v || /^[\d\s\-\+\(\)]+$/.test(v) || "Некорректный номер телефона",
     ],
-    file: [],
+    file: null,
+    fileIsNew: false,
     delCard: false,
     editable: true,
     allSelected: false,
@@ -389,6 +406,8 @@ export default {
 
     openCreateModal() {
       this.clearCompany();
+      this.file = null;
+      this.fileIsNew = false;
       this.companyTitle = "Новая компания";
       this.showCard = true;
     },
@@ -406,8 +425,10 @@ export default {
         lat: row.lat,
         long: row.long,
         ids_brands: row.ids_brands || [],
-        e_client_files: row.e_client_files || [],
+        _logotype_company: row._logotype_company || null,
       });
+      this.fileIsNew = false;
+      this.file = null;
       this.companyTitle = row.name;
       this.showCard = true;
     },
@@ -432,16 +453,30 @@ export default {
     closeCard() {
       this.showCard = false;
       this.editable = true;
+      this.file = null;
+      this.fileIsNew = false;
       this.clearCompany();
     },
 
     async saveCreate() {
       if (!this.curCompany.name) return;
 
+      let companyId;
       if (this.curCompany.id) {
         await this.updateCompany();
+        companyId = this.curCompany.id;
       } else {
-        await this.createCompany();
+        const response = await this.createCompany();
+        companyId = response?.data?.id;
+      }
+
+      if (this.file && this.fileIsNew && companyId) {
+        await this.$store.dispatch("uploadFileGeneral", {
+          uuid: crypto.randomUUID(),
+          id_company: companyId,
+          file: this.file,
+        });
+        this.file = null;
       }
 
       await this.loadCompanies();

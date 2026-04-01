@@ -277,8 +277,8 @@ export default {
       {
         id: 13,
         icon: "mdi-format-list-text",
-        title: "Примеры работ",
-        link: "/primery-rabot",
+        title: "Примеры котельных",
+        link: "/primery-kotelnyh",
       },
       {
         id: 8,
