@@ -265,17 +265,35 @@
                   cols="12"
                   style="display: flex; align-items: center; gap: 12px"
                 >
-                  <v-img
+                  <div
                     v-if="curCompany._logotype_company"
-                    :src="curCompany._logotype_company.thumb_path"
-                    max-width="60"
-                    max-height="60"
-                    contain
-                    style="flex-shrink: 0"
-                  ></v-img>
+                    style="position: relative; flex-shrink: 0; width: 60px; height: 60px"
+                  >
+                    <v-img
+                      :src="curCompany._logotype_company.thumb_path"
+                      width="60"
+                      height="60"
+                      contain
+                    ></v-img>
+                    <v-tooltip top>
+                      <template v-slot:activator="{ on }">
+                        <v-btn
+                          v-if="editable"
+                          icon
+                          color="error"
+                          style="position: absolute; top: -12px; right: -12px; background: white"
+                          v-on="on"
+                          @click="deleteLogo()"
+                        >
+                          <v-icon>mdi-trash-can</v-icon>
+                        </v-btn>
+                      </template>
+                      <span>Удалить логотип</span>
+                    </v-tooltip>
+                  </div>
                   <v-file-input
                     v-model="file"
-                    :disabled="!editable"
+                    :disabled="!editable || !!curCompany._logotype_company"
                     accept="image/*"
                     clearable
                     :label="
@@ -450,6 +468,11 @@ export default {
       this.editable = false;
     },
 
+    async deleteLogo() {
+      await this.$store.dispatch("deleteFileGeneral", this.curCompany._logotype_company.id);
+      this.setCompanyData({ _logotype_company: null });
+    },
+
     closeCard() {
       this.showCard = false;
       this.editable = true;
@@ -471,6 +494,9 @@ export default {
       }
 
       if (this.file && this.fileIsNew && companyId) {
+        if (this.curCompany._logotype_company) {
+          await this.$store.dispatch("deleteFileGeneral", this.curCompany._logotype_company.id);
+        }
         await this.$store.dispatch("uploadFileGeneral", {
           uuid: crypto.randomUUID(),
           id_company: companyId,
