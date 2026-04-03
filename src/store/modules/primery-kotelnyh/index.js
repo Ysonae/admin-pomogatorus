@@ -86,7 +86,7 @@ export default {
           this.state.BASE_URL + `/entity/specifications${query}`
         );
         commit("changeListEntries", result.data);
-        const list = this.state.PrimeryRabot.listEntries;
+        const list = this.state.PrimeryKotelnyh.listEntries;
 
         const getEntry = () => {
           if (id) {

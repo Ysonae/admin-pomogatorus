@@ -1,7 +1,7 @@
 <template>
   <div>
     <TextAreaStyled
-      :data="$store.state.PrimeryRabot.entry.name"
+      :data="$store.state.PrimeryKotelnyh.entry.name"
       ref="ref_name_specification"
       is-clearable
       :is-flat="true"
@@ -9,33 +9,33 @@
       :rows-count="'1'"
       @update-input="updateEntryLocal('name', $event)"
       :is-loading="$store.state.loadingRequestGeneral"
-      :is-disabled="!$store.state.PrimeryRabot.entry.id"
+      :is-disabled="!$store.state.PrimeryKotelnyh.entry.id"
     ></TextAreaStyled>
     <v-text-field
-      v-model="$store.state.PrimeryRabot.entry.code"
+      v-model="$store.state.PrimeryKotelnyh.entry.code"
       label="code - это url детальной страницы"
       disabled
       hide-details
     ></v-text-field>
     <TextAreaStyled
-      :data="$store.state.PrimeryRabot.entry.description"
+      :data="$store.state.PrimeryKotelnyh.entry.description"
       :is-flat="true"
       :placeholder="'Описание'"
       :rows-count="'1'"
       class="pt-5 pb-5"
       @update-input="updateEntryLocal('description', $event)"
       :is-loading="$store.state.loadingRequestGeneral"
-      :is-disabled="!$store.state.PrimeryRabot.entry.id"
+      :is-disabled="!$store.state.PrimeryKotelnyh.entry.id"
     ></TextAreaStyled>
     <SearchStyled
-      :is-id="$store.state.PrimeryRabot.entry.id_company"
+      :is-id="$store.state.PrimeryKotelnyh.entry.id_company"
       :is-items="$store.state.Companies.listCompanies"
       :is-item-text="'name'"
       :is-item-value="'id'"
       :is-placeholder="'Компания'"
       :is-loading="$store.state.loadingRequestGeneral"
       :is-disabled="
-        !$store.state.PrimeryRabot.entry.id ||
+        !$store.state.PrimeryKotelnyh.entry.id ||
         $store.state.loadingRequestGeneral
       "
       :is-clearable="true"
@@ -45,11 +45,11 @@
 
     <!-- Ваша дропзона -->
     <div
-      v-if="!$store.state.PrimeryRabot.entry._image?.id"
+      v-if="!$store.state.PrimeryKotelnyh.entry._image?.id"
       class="dialog_dropzone_wrapper"
     >
       <vue-dropzone
-        id="primeryRabotDropzone"
+        id="PrimeryKotelnyhDropzone"
         ref="myVueDropzone"
         :class="{ loading_dropzone: $store.state.loadingRequestGeneral }"
         :options="dropzoneOptions"
@@ -76,7 +76,7 @@
       </vue-dropzone>
       <!-- Превью загруженного изображения -->
       <div
-        v-if="$store.state.PrimeryRabot.entry._image?.id"
+        v-if="$store.state.PrimeryKotelnyh.entry._image?.id"
         class="dialog_dropzone_wrapper__upload"
         @click="triggerUpload()"
       >
@@ -90,23 +90,23 @@
       </div>
     </div>
 
-    <template v-if="$store.state.PrimeryRabot.entry._image?.id">
+    <template v-if="$store.state.PrimeryKotelnyh.entry._image?.id">
       <div class="dialog_dropzone_inputs">
         <span class="dialog_dropzone_inputs__label">
-          [{{ $store.state.PrimeryRabot.entry._image.filename }}]
+          [{{ $store.state.PrimeryKotelnyh.entry._image.filename }}]
         </span>
       </div>
     </template>
 
     <!-- Редактор хотспотов (только после загрузки) -->
     <div
-      v-if="$store.state.PrimeryRabot.entry._image?.id"
+      v-if="$store.state.PrimeryKotelnyh.entry._image?.id"
       class="editor-section"
     >
       <!-- Превью с хотспотами -->
       <div ref="imageWrapper" class="diagram-wrapper" @click="onImageClick">
         <img
-          :src="$store.state.PrimeryRabot.entry._image.orig_path"
+          :src="$store.state.PrimeryKotelnyh.entry._image.orig_path"
           class="diagram-image"
           :style="isAddingHotspot ? 'cursor: crosshair;' : ''"
           alt="Схема спецификации"
@@ -116,7 +116,7 @@
         />
         <!-- Метки -->
         <div
-          v-for="(spot, index) in $store.state.PrimeryRabot.entry._hotspots"
+          v-for="(spot, index) in $store.state.PrimeryKotelnyh.entry._hotspots"
           :key="spot.id"
           class="hotspot-dot"
           :class="{ saved: spot.id }"
@@ -130,7 +130,7 @@
     <!-- Кнопка добавления метки -->
     <div
       class="controls mt-4 d-flex"
-      v-if="$store.state.PrimeryRabot.entry._image?.id"
+      v-if="$store.state.PrimeryKotelnyh.entry._image?.id"
     >
       <v-btn
         color="primary"
@@ -150,7 +150,7 @@
         Удалить метку
       </v-btn>
       <v-btn
-        v-if="$store.state.PrimeryRabot.entry._hotspots.length"
+        v-if="$store.state.PrimeryKotelnyh.entry._hotspots.length"
         color="warning"
         class="ml-auto"
         small
@@ -161,30 +161,32 @@
         {{
           isDeletingAll
             ? "Удаление..."
-            : `Очистить все метки (${$store.state.PrimeryRabot.entry._hotspots.length})`
+            : `Очистить все метки (${$store.state.PrimeryKotelnyh.entry._hotspots.length})`
         }}
       </v-btn>
     </div>
     <!-- Форма активной метки -->
     <div
       v-if="
-        $store.state.PrimeryRabot.entry._hotspots.length &&
-        $store.state.PrimeryRabot.entry._hotspots[editedIndex]
+        $store.state.PrimeryKotelnyh.entry._hotspots.length &&
+        $store.state.PrimeryKotelnyh.entry._hotspots[editedIndex]
       "
       class="edit-form mt-4 pa-4 border"
     >
       <h4>
         Метка {{ editedIndex + 1 }} ({{
-          $store.state.PrimeryRabot.entry._hotspots[editedIndex].hotspot_x
+          $store.state.PrimeryKotelnyh.entry._hotspots[editedIndex].hotspot_x
         }}%,
-        {{ $store.state.PrimeryRabot.entry._hotspots[editedIndex].hotspot_y }}%)
+        {{
+          $store.state.PrimeryKotelnyh.entry._hotspots[editedIndex].hotspot_y
+        }}%)
       </h4>
 
       <!--      <v-autocomplete-->
       <!--        v-model="-->
-      <!--          $store.state.PrimeryRabot.entry._hotspots[editedIndex].ids_families-->
+      <!--          $store.state.PrimeryKotelnyh.entry._hotspots[editedIndex].ids_families-->
       <!--        "-->
-      <!--        :items="$store.state.PrimeryRabot.listFamilies"-->
+      <!--        :items="$store.state.PrimeryKotelnyh.listFamilies"-->
       <!--        item-text="name"-->
       <!--        item-value="id"-->
       <!--        label="Семейства (можно выбрать несколько)"-->
@@ -201,10 +203,10 @@
 
       <v-autocomplete
         v-model="
-          $store.state.PrimeryRabot.entry._hotspots[editedIndex]
+          $store.state.PrimeryKotelnyh.entry._hotspots[editedIndex]
             .ids_nomenclatures
         "
-        :items="$store.state.PrimeryRabot.listNomenclatures"
+        :items="$store.state.PrimeryKotelnyh.listNomenclatures"
         :item-text="getProductDisplayName"
         item-value="id"
         label="Номенклатура (можно выбрать несколько)"
@@ -220,7 +222,7 @@
       />
       <v-text-field
         v-model="
-          $store.state.PrimeryRabot.entry._hotspots[editedIndex].quantity
+          $store.state.PrimeryKotelnyh.entry._hotspots[editedIndex].quantity
         "
         :disabled="
           $store.state.loadingRequestGeneral || !hasChanges(editedIndex)
@@ -267,7 +269,7 @@ import TextAreaStyled from "@/components/common/TextAreaStyled.vue";
 import SearchStyled from "@/components/common/SearchStyled.vue";
 
 export default {
-  name: "PrimeryRabotEditor",
+  name: "PrimeryKotelnyhEditor",
   components: {
     SearchStyled,
     TextAreaStyled,
@@ -306,8 +308,8 @@ export default {
   },
   mounted() {
     // Загружаем семейства и номенклатуру, чтобы выбирать при поставновке меток
-    this.$store.dispatch("PrimeryRabot/getListFamilies");
-    this.$store.dispatch("PrimeryRabot/getListNomenclature");
+    this.$store.dispatch("PrimeryKotelnyh/getListFamilies");
+    this.$store.dispatch("PrimeryKotelnyh/getListNomenclature");
     this.$store.dispatch("Companies/getListCompanies");
   },
   methods: {
@@ -326,8 +328,8 @@ export default {
         `${this.$store.state.BASE_URL}/entity/specifications`,
         {
           id_image: response.data.id,
-          name: this.$store.state.PrimeryRabot.entry.name,
-          description: this.$store.state.PrimeryRabot.entry.description,
+          name: this.$store.state.PrimeryKotelnyh.entry.name,
+          description: this.$store.state.PrimeryKotelnyh.entry.description,
         }
       );
       if (spec.isError) {
@@ -335,12 +337,12 @@ export default {
         throw new Error("Не создалась спецификация. " + spec.message);
       }
 
-      this.$store.state.PrimeryRabot.entry.id = spec.data.id;
-      await this.$store.dispatch("PrimeryRabot/getSetOnceEntry");
+      this.$store.state.PrimeryKotelnyh.entry.id = spec.data.id;
+      await this.$store.dispatch("PrimeryKotelnyh/getSetOnceEntry");
       this.$store.state.loadingRequestGeneral = false;
     },
     triggerUpload() {
-      document.getElementById("primeryRabotDropzone")?.click();
+      document.getElementById("PrimeryKotelnyhDropzone")?.click();
     },
 
     getProductDisplayName(product) {
@@ -360,17 +362,17 @@ export default {
       const xPixel = e.clientX - rect.left;
       const yPixel = e.clientY - rect.top;
 
-      this.$store.state.PrimeryRabot.entry._hotspots.push({
+      this.$store.state.PrimeryKotelnyh.entry._hotspots.push({
         id: null,
         hotspot_x: Math.round(xPixel), // или просто число Math.round(xPixel)
         hotspot_y: Math.round(yPixel), // или просто число Math.round(yPixel)
         ids_nomenclatures: [],
         ids_families: [],
-        id_specification: this.$store.state.PrimeryRabot.entry.id,
+        id_specification: this.$store.state.PrimeryKotelnyh.entry.id,
       });
 
       this.editedIndex =
-        this.$store.state.PrimeryRabot.entry._hotspots.length - 1;
+        this.$store.state.PrimeryKotelnyh.entry._hotspots.length - 1;
       this.isAddingHotspot = false;
     },
     onImageLoad() {
@@ -380,15 +382,15 @@ export default {
       this.editedIndex = index;
     },
     hasChanges(index) {
-      const hotspot = this.$store.state.PrimeryRabot.entry._hotspots[index];
+      const hotspot = this.$store.state.PrimeryKotelnyh.entry._hotspots[index];
       return !hotspot.id;
     },
 
     updateEntryLocal(keyEntry, valueEntry) {
-      this.$store.state.PrimeryRabot.entry[keyEntry] = valueEntry;
+      this.$store.state.PrimeryKotelnyh.entry[keyEntry] = valueEntry;
       if (this.debounceTimeout) clearTimeout(this.debounceTimeout);
       this.debounceTimeout = setTimeout(async () => {
-        await this.$store.dispatch("PrimeryRabot/updateEntry");
+        await this.$store.dispatch("PrimeryKotelnyh/updateEntry");
       }, 1000);
     },
 
@@ -396,7 +398,7 @@ export default {
       if (!isDeleteModal) {
         if (
           !confirm(
-            `Удалить все метки (${this.$store.state.PrimeryRabot.entry._hotspots.length} шт.)?`
+            `Удалить все метки (${this.$store.state.PrimeryKotelnyh.entry._hotspots.length} шт.)?`
           )
         ) {
           return;
@@ -404,7 +406,7 @@ export default {
       }
 
       const savedHotspots =
-        this.$store.state.PrimeryRabot.entry._hotspots.filter((h) => h.id);
+        this.$store.state.PrimeryKotelnyh.entry._hotspots.filter((h) => h.id);
       this.editedIndex = null;
 
       const deletePromises = savedHotspots.map((hotspot) =>
@@ -431,7 +433,7 @@ export default {
       }
 
       this.editedIndex = null;
-      await this.$store.dispatch("PrimeryRabot/getSetOnceEntry");
+      await this.$store.dispatch("PrimeryKotelnyh/getSetOnceEntry");
     },
     async saveHotspot(hotspot) {
       try {
@@ -455,7 +457,7 @@ export default {
               response.message
           );
 
-        await this.$store.dispatch("PrimeryRabot/getSetOnceEntry");
+        await this.$store.dispatch("PrimeryKotelnyh/getSetOnceEntry");
         return true;
       } catch (e) {
         console.error("Ошибка сохранения метки:", e);
@@ -485,15 +487,15 @@ export default {
       }
     },
     async removeHotspot(index) {
-      const hotspot = this.$store.state.PrimeryRabot.entry._hotspots[index];
+      const hotspot = this.$store.state.PrimeryKotelnyh.entry._hotspots[index];
 
       if (!hotspot.id) {
-        this.$store.state.PrimeryRabot.entry._hotspots.splice(index, 1);
+        this.$store.state.PrimeryKotelnyh.entry._hotspots.splice(index, 1);
       } else {
         await Request.delete(
           `${this.$store.state.BASE_URL}/m-to-o/specification-hotspots/${hotspot.id}`
         );
-        await this.$store.dispatch("PrimeryRabot/getSetOnceEntry");
+        await this.$store.dispatch("PrimeryKotelnyh/getSetOnceEntry");
       }
 
       this.snackbarText = "Метка удалена";
@@ -503,7 +505,7 @@ export default {
       if (this.editedIndex === null) return;
 
       const hotspot =
-        this.$store.state.PrimeryRabot.entry._hotspots[this.editedIndex];
+        this.$store.state.PrimeryKotelnyh.entry._hotspots[this.editedIndex];
 
       if (!hotspot.ids_nomenclatures?.length && !hotspot.ids_families?.length) {
         this.snackbarText = "Выберите хотя бы одну номенклатуру или семейство";
@@ -521,7 +523,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-#primeryRabotDropzone {
+#PrimeryKotelnyhDropzone {
   cursor: pointer;
   &.loading_dropzone {
     cursor: not-allowed;

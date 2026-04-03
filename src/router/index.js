@@ -6,7 +6,7 @@ import store from "../store/index";
 import Desktop from "../views/Desktop";
 import Companies from "../views/Companies";
 import Stocks from "../views/Stocks.vue";
-import PrimeryRabot from "../views/PrimeryRabot.vue";
+import PrimeryKotelnyh from "../views/PrimeryKotelnyh.vue";
 import Questions from "../views/Questions";
 import Articles from "../views/Articles";
 import Answers from "../views/Answers";
@@ -63,9 +63,9 @@ const routes = [
     },
   },
   {
-    path: "/primery-rabot",
-    name: "PrimeryRabot",
-    component: PrimeryRabot,
+    path: "/primery-kotelnyh",
+    name: "PrimeryKotelnyh",
+    component: PrimeryKotelnyh,
     meta: {
       title: "Примеры котельных",
       ru_name: "Примеры котельных",

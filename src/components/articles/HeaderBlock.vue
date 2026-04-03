@@ -721,7 +721,6 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-
   </div>
 </template>
 
@@ -851,7 +850,7 @@ export default {
             window.addEventListener("scroll", this.disableInput, true);
           });
 
-          await this.$store.dispatch("PrimeryRabot/getListEntries");
+          await this.$store.dispatch("PrimeryKotelnyh/getListEntries");
 
           const editData = this.$store.state.ArticleModule.editingSpecification;
           this.isEditingSpecification = !!editData?.imageId;
@@ -916,7 +915,7 @@ export default {
   computed: {
     isMobile() {
       return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-        navigator.userAgent,
+        navigator.userAgent
       );
     },
     isDebugMode() {
@@ -1019,8 +1018,8 @@ export default {
     findSpecificationByImageId(imageId) {
       if (!imageId) return null;
       const found =
-        this.$store.state.PrimeryRabot.listEntries.find(
-          (item) => Number(item.id_image) === Number(imageId),
+        this.$store.state.PrimeryKotelnyh.listEntries.find(
+          (item) => Number(item.id_image) === Number(imageId)
         ) || null;
       return found;
     },
@@ -1058,7 +1057,7 @@ export default {
     },
     removeNomenclature(id) {
       const index = this.selectedNomenclature.findIndex(
-        (elem) => elem.id === id,
+        (elem) => elem.id === id
       );
       if (index !== -1) {
         this.selectedNomenclature.splice(index, 1);
@@ -1159,7 +1158,7 @@ export default {
             this.dropzone_uploaded.splice(index, 1);
             for (let i = 0; i < this.dropzone_uploaded.length; i++) {
               const block = document.getElementById(
-                `close-${this.dropzone_uploaded[i].index}`,
+                `close-${this.dropzone_uploaded[i].index}`
               );
               block.id = `close-${i + 1}`;
               block.onclick = () => {
@@ -1191,7 +1190,7 @@ export default {
         this.$store.state.BASE_URL +
           "/entity/files/" +
           this.dropzone_uploaded[0].id,
-        this.dropzone_uploaded[0],
+        this.dropzone_uploaded[0]
       );
     },
 
@@ -1256,7 +1255,7 @@ export default {
         (comp) =>
           comp.instance?.$data?.index_component === indexToEdit ||
           comp.data?.index === indexToEdit ||
-          comp.index === indexToEdit,
+          comp.index === indexToEdit
       );
 
       if (!component) {
@@ -1275,7 +1274,7 @@ export default {
         component.instance.$el.dataset.id = String(updatedData.imageId || "");
         component.instance.$el.dataset.uuid = updatedData.imageUuid || "";
         component.instance.$el.dataset.specificationId = String(
-          updatedData.specificationId || "",
+          updatedData.specificationId || ""
         );
       }
 
@@ -1505,7 +1504,7 @@ export default {
 
         const response = await Request.post(
           `${this.$store.state.BASE_URL}/entity/quotes`,
-          payload,
+          payload
         );
 
         const citationId = response.data.id;
@@ -1558,13 +1557,13 @@ export default {
 
         await Request.put(
           `${this.$store.state.BASE_URL}/entity/quotes/${this.citationForm.id}`,
-          payload,
+          payload
         );
 
         // Находим компонент в списке по индексу
         const component = _store.list_components.find(
           (comp) =>
-            comp.instance.$data.index_component === this.editingCitationIndex,
+            comp.instance.$data.index_component === this.editingCitationIndex
         );
 
         if (component) {

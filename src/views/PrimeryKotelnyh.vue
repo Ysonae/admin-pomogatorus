@@ -149,7 +149,11 @@
             >Создать/редактировать спецификацию</span
           >
           <v-spacer />
-          <v-btn icon :disabled="$store.state.loadingRequestGeneral" @click="closeCreateModal()">
+          <v-btn
+            icon
+            :disabled="$store.state.loadingRequestGeneral"
+            @click="closeCreateModal()"
+          >
             <v-icon>mdi-close</v-icon>
           </v-btn>
         </v-card-title>
@@ -159,7 +163,7 @@
               <v-row>
                 <v-col cols="12">
                   <!-- DROPZONE -->
-                  <PrimeryRabotEditor v-if="showCard" />
+                  <PrimeryKotelnyhEditor v-if="showCard" />
                 </v-col>
               </v-row>
             </v-container>
@@ -199,12 +203,12 @@ import "vue2-dropzone/dist/vue2Dropzone.min.css";
 import { mapActions, mapMutations, mapState } from "vuex";
 import InputStyled from "@/components/common/InputStyled.vue";
 import Request from "@/services/request";
-import PrimeryRabotEditor from "@/components/primery-rabot/PrimeryRabotEditor.vue";
+import PrimeryKotelnyhEditor from "@/components/primery-kotelnyh/PrimeryKotelnyhEditor.vue";
 
 export default {
-  name: "PrimeryRabot",
+  name: "PrimeryKotelnyh",
   components: {
-    PrimeryRabotEditor,
+    PrimeryKotelnyhEditor,
     InputStyled,
     vueDropzone: vue2Dropzone,
   },
@@ -233,15 +237,15 @@ export default {
   },
   computed: {
     ...mapState({
-      listItems: (state) => state.PrimeryRabot.listEntries,
+      listItems: (state) => state.PrimeryKotelnyh.listEntries,
       listBrands: (state) => state.Brands.listBrands,
     }),
     curEntry: {
       get() {
-        return this.$store.state.PrimeryRabot.entry;
+        return this.$store.state.PrimeryKotelnyh.entry;
       },
       set(value) {
-        this.$store.commit("PrimeryRabot/setEntryData", value);
+        this.$store.commit("PrimeryKotelnyh/setEntryData", value);
       },
     },
     options() {
@@ -257,14 +261,14 @@ export default {
     },
   },
   methods: {
-    ...mapActions("PrimeryRabot", [
+    ...mapActions("PrimeryKotelnyh", [
       "getListEntries",
       "createEntry",
       "updateEntry",
       "deleteEntry",
       "clearEntry",
     ]),
-    ...mapMutations("PrimeryRabot", ["setEntryData", "clearEntry"]),
+    ...mapMutations("PrimeryKotelnyh", ["setEntryData", "clearEntry"]),
     openCreateModal() {
       this.clearEntry();
       this.showCard = true;
@@ -346,7 +350,7 @@ export default {
       if (!this.dropzone_uploaded.length) return;
 
       this.$nextTick(() => {
-        this.$refs.PrimeryRabotDropZone.manuallyAddFile(
+        this.$refs.PrimeryKotelnyhDropZone.manuallyAddFile(
           this.dropzone_uploaded[0],
           this.dropzone_uploaded[0].full_path
         );
@@ -389,7 +393,7 @@ export default {
         this.dropzone_uploaded[0].id
       );
       this.dropzone_uploaded = [];
-      this.$refs.PrimeryRabotDropZone.removeAllFiles();
+      this.$refs.PrimeryKotelnyhDropZone.removeAllFiles();
     },
     setAlt(data) {
       this.dropzone_uploaded[data.index].alt_image = data.value;

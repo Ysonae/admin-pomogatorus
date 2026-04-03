@@ -2,7 +2,7 @@
   <v-autocomplete
     :value="value"
     :disabled="$store.state.loadingRequestGeneral"
-    :items="$store.state.PrimeryRabot.listEntries"
+    :items="$store.state.PrimeryKotelnyh.listEntries"
     :loading="$store.state.loadingRequestGeneral"
     :item-text="specificationDisplayName"
     return-object
@@ -35,7 +35,7 @@ export default {
     },
   },
   mounted() {
-    this.$store.dispatch("PrimeryRabot/getListEntries");
+    this.$store.dispatch("PrimeryKotelnyh/getListEntries");
   },
   methods: {
     onSelect(value) {
