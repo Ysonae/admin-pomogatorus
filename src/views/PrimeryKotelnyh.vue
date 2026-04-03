@@ -89,7 +89,7 @@
         </thead>
         <tbody class="table-container-wrapper-main-items">
           <tr v-for="(row, index) in listItems" :key="index">
-            <td>
+            <td style="max-height: 150px; overflow: hidden">
               <v-checkbox
                 v-model="row.SELECTED"
                 dense
@@ -97,10 +97,12 @@
                 @click="setSelect(row)"
               ></v-checkbox>
             </td>
-            <td>{{ row.code }}</td>
-            <td>{{ row.name }}</td>
-            <td>{{ row.description }}</td>
-            <td>
+            <td style="max-height: 150px; overflow: hidden">{{ row.code }}</td>
+            <td style="max-height: 150px; overflow: hidden">{{ row.name }}</td>
+            <td style="max-height: 150px; overflow: hidden">
+              {{ row.description }}
+            </td>
+            <td style="max-height: 150px; overflow: hidden; height: 150px">
               <img
                 v-if="row._image"
                 :src="row._image.thumb_path"
@@ -109,8 +111,12 @@
                 style="object-fit: contain; width: 100%; height: 100%"
               />
             </td>
-            <td>{{ row.created_at }}</td>
-            <td>{{ row.updated_at }}</td>
+            <td style="max-height: 150px; overflow: hidden">
+              {{ row.created_at }}
+            </td>
+            <td style="max-height: 150px; overflow: hidden">
+              {{ row.updated_at }}
+            </td>
             <td class="buttons">
               <v-btn
                 class="text-capitalize"
