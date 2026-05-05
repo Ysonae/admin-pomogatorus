@@ -42,6 +42,22 @@
       :is-return-object="false"
       @change-search="updateEntryLocal('id_company', $event)"
     ></SearchStyled>
+    <SearchStyled
+      class="mt-3"
+      :is-id="$store.state.PrimeryKotelnyh.entry.id_city"
+      :is-items="$store.state.PrimeryKotelnyh.listCities"
+      :is-item-text="'city'"
+      :is-item-value="'id'"
+      :is-placeholder="'Город'"
+      :is-loading="$store.state.loadingRequestGeneral"
+      :is-disabled="
+        !$store.state.PrimeryKotelnyh.entry.id ||
+        $store.state.loadingRequestGeneral
+      "
+      :is-clearable="true"
+      :is-return-object="false"
+      @change-search="updateEntryLocal('id_city', $event)"
+    ></SearchStyled>
 
     <!-- Ваша дропзона -->
     <div
@@ -311,6 +327,7 @@ export default {
     this.$store.dispatch("PrimeryKotelnyh/getListFamilies");
     this.$store.dispatch("PrimeryKotelnyh/getListNomenclature");
     this.$store.dispatch("Companies/getListCompanies");
+    this.$store.dispatch("PrimeryKotelnyh/getListCities");
   },
   methods: {
     // Дропзона
@@ -391,7 +408,7 @@ export default {
       if (this.debounceTimeout) clearTimeout(this.debounceTimeout);
       this.debounceTimeout = setTimeout(async () => {
         await this.$store.dispatch("PrimeryKotelnyh/updateEntry");
-      }, 1000);
+      }, 2500);
     },
 
     async clearAllHotspots(isDeleteModal = false) {

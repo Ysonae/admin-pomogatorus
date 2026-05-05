@@ -17,12 +17,14 @@ export default {
       updated_at: null,
       id_image: null,
       id_company: null,
+      id_city: null,
       _hotspots: [],
       _image: {},
       _company: {},
     },
     listNomenclatures: [],
     listFamilies: [],
+    listCities: [],
   },
   mutations: {
     changeListEntries(state, array) {
@@ -60,10 +62,14 @@ export default {
         updated_at: null,
         id_image: null,
         id_company: null,
+        id_city: null,
         _hotspots: [],
         _image: {},
         _company: {},
       };
+    },
+    change_list_cities(state, data) {
+      state.listCities = data;
     },
     deleteModalCommit(state, value) {
       state.deleteModal = value;
@@ -179,6 +185,12 @@ export default {
       commit("change_list_families", response.data);
 
       commit("changeLoadingGeneral", false, { root: true });
+    },
+    async getListCities({ commit }) {
+      const response = await Request.get(
+        `${this.state.BASE_URL}/dictionary/cities?select[]=id&select[]=city`
+      );
+      commit("change_list_cities", response.data);
     },
   },
   getters: {},
