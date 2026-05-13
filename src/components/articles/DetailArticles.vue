@@ -533,6 +533,23 @@
               "
             ></TextAreaStyled>
           </div>
+          <div class="detail-wrapper__content__title__help mt-5">
+            <span class="detail-wrapper__content__title__help__title">
+              Целевая компания
+            </span>
+            <SearchStyled
+              :is-id="newArticle.target_id_company"
+              :is-items="$store.state.Companies.listCompanies"
+              :is-item-text="'name'"
+              :is-item-value="'id'"
+              :is-placeholder="'Целевая компания'"
+              :is-loading="$store.state.ArticleModule.loadingArticle"
+              :is-disabled="$store.state.ArticleModule.loadingArticle"
+              :is-clearable="true"
+              :is-return-object="false"
+              @change-search="setTargetIdCompany"
+            ></SearchStyled>
+          </div>
         </div>
         <!-- LOADER -->
         <v-overlay :absolute="true" :value="showOverlay" :z-index="2">
@@ -750,6 +767,7 @@ import vue2Dropzone from "vue2-dropzone";
 import "vue2-dropzone/dist/vue2Dropzone.min.css";
 import TextAreaStyled from "../common/TextAreaStyled";
 import InputStyled from "../common/InputStyled";
+import SearchStyled from "../common/SearchStyled";
 
 /* INDEXEDDB */
 const DB_NAME = "articlesDB";
@@ -762,6 +780,7 @@ export default {
   components: {
     InputStyled,
     TextAreaStyled,
+    SearchStyled,
     QuestionTags,
     TextRedactor,
     vueDropzone: vue2Dropzone,
@@ -817,6 +836,7 @@ export default {
         value: "",
         focused: false,
       },
+      target_id_company: null,
 
       preview: {
         value: "",
@@ -863,6 +883,7 @@ export default {
       }
     }
 
+    this.$store.dispatch("Companies/getListCompanies");
     setTimeout(() => {
       // это конечно же костыль, но лучшего я не нашел
       this.minimumLoadingTime = false;
@@ -967,6 +988,10 @@ export default {
     },
     setTargetCallToAction(value) {
       this.newArticle.target_call_to_action.value = value;
+      this.saveArticle(this.newArticle);
+    },
+    setTargetIdCompany(value) {
+      this.newArticle.target_id_company = value;
       this.saveArticle(this.newArticle);
     },
 

@@ -43,6 +43,7 @@ const defaultArticle = {
     value: "",
     focused: false,
   },
+  target_id_company: null,
 
   preview: {
     value: "",
@@ -119,6 +120,7 @@ export default {
         value: "",
         focused: false,
       },
+      target_id_company: null,
 
       preview: {
         value: "",
